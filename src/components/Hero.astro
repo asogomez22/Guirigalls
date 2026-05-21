@@ -1,4 +1,8 @@
-<section id="inici" class="relative flex min-h-[600px] h-screen items-center justify-center overflow-hidden bg-cover bg-center bg-no-repeat" style="background-image: url(/src/img/tarragona.png)">
+---
+import tarragona from '../img/tarragona.png';
+---
+
+<section id="inici" class="relative flex min-h-[600px] h-screen items-center justify-center overflow-hidden bg-cover bg-center bg-no-repeat" style={`background-image: url(${tarragona.src})`}>
   <div class="absolute inset-0 z-[1] bg-black/75"></div>
 
   <div class="reveal relative z-[2] max-w-3xl px-4 text-center">
