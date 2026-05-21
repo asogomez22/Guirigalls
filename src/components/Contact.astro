@@ -1,0 +1,82 @@
+---
+import { contact } from '../data/site';
+---
+
+<section id="contacte" class="section-padding bg-gray-50">
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+    <div class="section-header reveal">
+      <span class="badge badge-light">Parlem?</span>
+      <h2>Tens una festa al cap?</h2>
+      <p>Escriu-nos. Explica'ns què vols fer, on i quan, i ens posem d'acord ràpid.</p>
+    </div>
+
+    <div class="reveal flex flex-col overflow-hidden rounded-2xl bg-white shadow-xl lg:flex-row">
+      <div class="relative flex-1 overflow-hidden bg-black p-8 text-white md:p-10">
+        <h3 class="mb-8 text-3xl font-extrabold leading-tight tracking-tight text-white">Dades de contacte</h3>
+
+        <div class="mb-6 flex items-center">
+          <div class="mr-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2" fill="none"></path>
+              <path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2" fill="none"></path>
+            </svg>
+          </div>
+          <div>
+            <h4 class="mb-0 text-base font-normal text-gray-300">Correu Electrònic</h4>
+            <a class="break-words text-lg font-semibold text-white hover:text-primary" href={`mailto:${contact.email}`}>{contact.email}</a>
+          </div>
+        </div>
+
+        <div class="mb-6 flex items-center">
+          <div class="mr-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2" fill="none"></path>
+              <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2" fill="none"></circle>
+            </svg>
+          </div>
+          <div>
+            <h4 class="mb-0 text-base font-normal text-gray-300">Zona d'actuació</h4>
+            <p class="mb-0 text-lg font-semibold text-white">{contact.area}</p>
+          </div>
+        </div>
+
+        <div class="mt-10 border-t border-white/10 pt-6">
+          <p class="mb-2 text-sm uppercase tracking-wider text-gray-400">Segueix-nos a xarxes</p>
+          <div class="flex gap-4">
+            <a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-white/20 text-white transition-all duration-150 hover:-translate-y-1 hover:border-primary hover:bg-primary hover:text-black" title="Instagram">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="2" fill="none"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="currentColor" stroke-width="2" fill="none"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-[2] p-8 md:p-10">
+        <form data-contact-form>
+          <div class="grid gap-6 md:grid-cols-2">
+            <div class="mb-6">
+              <label for="nom" class="mb-2 block text-sm font-semibold uppercase tracking-wider text-gray-800">Com et dius?</label>
+              <input type="text" id="nom" class="w-full rounded-md border border-gray-200 bg-gray-50 px-5 py-4 text-gray-900 transition-all duration-150 focus:border-primary focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/20" placeholder="El teu nom" required />
+            </div>
+            <div class="mb-6">
+              <label for="email" class="mb-2 block text-sm font-semibold uppercase tracking-wider text-gray-800">Correu</label>
+              <input type="email" id="email" class="w-full rounded-md border border-gray-200 bg-gray-50 px-5 py-4 text-gray-900 transition-all duration-150 focus:border-primary focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/20" placeholder="hola@exemple.com" required />
+            </div>
+          </div>
+          <div class="mb-6">
+            <label for="tipus" class="mb-2 block text-sm font-semibold uppercase tracking-wider text-gray-800">Quin tipus de festa és?</label>
+            <input type="text" id="tipus" class="w-full rounded-md border border-gray-200 bg-gray-50 px-5 py-4 text-gray-900 transition-all duration-150 focus:border-primary focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/20" placeholder="Boda, Festa Major, Correbars..." required />
+          </div>
+          <div class="mb-6">
+            <label for="missatge" class="mb-2 block text-sm font-semibold uppercase tracking-wider text-gray-800">Dona'ns els detalls</label>
+            <textarea id="missatge" class="min-h-[150px] w-full resize-y rounded-md border border-gray-200 bg-gray-50 px-5 py-4 text-gray-900 transition-all duration-150 focus:border-primary focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/20" placeholder="Data, poble, hores previstes..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark w-full" data-submit-btn>Enviar petició</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,92 @@
+---
+import { contact, navLinks } from '../data/site';
+import gallo from '../img/gallo.png';
+---
+
+<footer class="bg-black px-0 pb-8 pt-16 text-gray-400">
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+    <div class="grid gap-8 border-b border-white/10 pb-10 md:grid-cols-[2fr_1fr_1fr] md:gap-12 md:pb-12">
+      
+      <div>
+        <a
+          href="#inici"
+          class="mb-4 flex w-fit items-center gap-2 text-white transition hover:opacity-90"
+          aria-label="Guirigalls"
+        >
+          <img
+            src={gallo.src}
+            alt="Logo Guirigalls"
+            class="h-12 w-auto shrink-0 object-contain drop-shadow-lg"
+          />
+
+          <span class="text-2xl font-black uppercase leading-none tracking-[-0.05em]">
+            Guiri<span class="text-primary">galls</span>
+          </span>
+        </a>
+
+        <p class="max-w-sm text-sm leading-relaxed text-gray-400">
+          La teva xaranga de Tarragona. Portem el ritme, el show i el bon rotllo allà on faci falta. +10 anys d'experiència donant-ho tot.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="mb-6 text-lg font-extrabold leading-tight tracking-tight text-white">
+          Menú
+        </h2>
+
+        <nav class="flex flex-col gap-4" aria-label="Enllaços del peu">
+          {navLinks.map((link) => (
+            <a
+              href={link.href}
+              class="py-1 text-[0.9375rem] transition-all hover:pl-1 hover:text-primary"
+            >
+              {link.label === 'Història' ? 'Qui Som' : link.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <div>
+        <h2 class="mb-6 text-lg font-extrabold leading-tight tracking-tight text-white">
+          Contacte ràpid
+        </h2>
+
+        <nav class="flex flex-col gap-4" aria-label="Contacte ràpid">
+          <a
+            href={`mailto:${contact.email}`}
+            class="py-1 text-[0.9375rem] transition-all hover:pl-1 hover:text-primary"
+          >
+            {contact.email}
+          </a>
+
+          <a
+            href={contact.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="py-1 text-[0.9375rem] transition-all hover:pl-1 hover:text-primary"
+          >
+            Instagram: {contact.instagramLabel}
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center justify-between gap-4 pt-8 text-center text-sm md:flex-row md:text-left">
+      <p>
+        &copy; 2026 Xaranga Guirigalls. Tots els drets reservats.
+      </p>
+
+      <p>
+        Desenvolupada per{' '}
+        <a
+          href="https://tarracowebs.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-white transition-colors hover:text-primary"
+        >
+          TarracoWebs
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

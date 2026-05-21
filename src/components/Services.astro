@@ -1,0 +1,31 @@
+---
+import { services } from '../data/site';
+
+const icons = {
+  spark: '<path d="M12 3v18M3 12h18M5.636 5.636l12.728 12.728M18.364 5.636L5.636 18.364" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  plus: '<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2" fill="none"/>',
+};
+---
+
+<section id="serveis" class="section-padding bg-gray-50">
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+    <div class="section-header reveal">
+      <span class="badge badge-light">Què Fem</span>
+      <h2>Ens adaptem a la teva festa</h2>
+      <p>Tant si és pel carrer com en un local, nosaltres posem la banda sonora. Aquí tens el que fem normalment.</p>
+    </div>
+
+    <div class="grid gap-6 sm:gap-8 lg:grid-cols-3">
+      {services.map((service, index) => (
+        <article class:list={['reveal group relative h-full overflow-hidden rounded-xl border border-gray-100 bg-white px-6 py-8 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg md:px-8 md:py-10', index === 1 && 'delay-100', index === 2 && 'delay-200']}>
+          <div class="mx-auto mb-6 flex h-[70px] w-[70px] items-center justify-center rounded-full bg-black text-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-black">
+            <svg class="h-8 w-8" viewBox="0 0 24 24" set:html={icons[service.icon as keyof typeof icons]}></svg>
+          </div>
+          <h3 class="mb-4 text-2xl font-extrabold leading-tight tracking-tight text-black">{service.title}</h3>
+          <p class="mb-0 text-base text-gray-600">{service.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

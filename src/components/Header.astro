@@ -1,0 +1,79 @@
+---
+import { navLinks } from '../data/site';
+import gallo from '../img/gallo.png';
+---
+
+<header
+  class="site-header fixed left-0 top-0 z-[100] w-full bg-black/90 py-4 transition-all duration-300"
+  id="header"
+>
+  <div class="relative mx-auto flex w-full max-w-7xl items-center justify-between px-4 sm:px-6">
+    
+    <a
+      href="#inici"
+      class="absolute left-1/2 flex -translate-x-1/2 items-center gap-2 text-white transition-transform duration-300 hover:scale-[1.02] lg:static lg:translate-x-0"
+      aria-label="Guirigalls"
+    >
+<img
+  src={gallo.src}
+  alt="Logo Guirigalls"
+  class="h-11 w-auto shrink-0 translate-y-[5px] object-contain drop-shadow-lg sm:h-12"
+/>
+
+      <span class="translate-y-[1px] text-2xl font-black uppercase leading-none tracking-[-0.05em] sm:text-3xl">
+        Guiri<span class="text-primary">galls</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Navegació principal">
+      {navLinks.map((link, index) => (
+        <a
+          href={link.href}
+          class:list={[
+            'nav-link relative text-[0.9375rem] font-semibold uppercase tracking-wider text-white transition-colors after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full',
+            index === 0 && 'is-active',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+
+      <a href="#contacte" class="btn btn-primary">
+        Contactar
+      </a>
+    </nav>
+
+    <button
+      class="mobile-toggle relative z-[301] ml-auto block h-6 w-[30px] box-content cursor-pointer border-0 bg-transparent p-2.5 lg:hidden"
+      type="button"
+      aria-label="Obrir menú"
+      aria-expanded="false"
+      data-mobile-toggle
+    >
+      <span class="absolute left-2.5 top-2.5 block h-[3px] w-[30px] rounded bg-white opacity-100 transition-all duration-200"></span>
+      <span class="absolute left-2.5 top-5 block h-[3px] w-[30px] rounded bg-white opacity-100 transition-all duration-200"></span>
+      <span class="absolute left-2.5 top-[30px] block h-[3px] w-[30px] rounded bg-white opacity-100 transition-all duration-200"></span>
+    </button>
+  </div>
+</header>
+
+<div
+  class="mobile-menu fixed right-[-100%] top-0 z-[300] flex h-screen w-full flex-col items-center justify-center bg-black transition-[right] duration-500"
+  aria-hidden="true"
+  inert
+  data-mobile-menu
+>
+  {navLinks.map((link) => (
+    <a
+      href={link.href}
+      class="nav-link my-4 px-4 py-2 text-2xl font-semibold uppercase tracking-wider text-white"
+      data-mobile-link
+    >
+      {link.label}
+    </a>
+  ))}
+
+  <a href="#contacte" class="btn btn-primary mt-8" data-mobile-link>
+    Parlem?
+  </a>
+</div>

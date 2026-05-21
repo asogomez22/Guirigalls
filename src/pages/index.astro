@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import History from '../components/History.astro';
+import Services from '../components/Services.astro';
+import Repertoire from '../components/Repertoire.astro';
+import Gallery from '../components/Gallery.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'Xaranga Guirigalls | Tarragona';
+const description = "Som la Xaranga Guirigalls. Més de 10 anys fent festa pels carrers. Contacta'ns per a la teva festa major, boda o event.";
+---
+
+<BaseLayout title={title} description={description}>
+  <Header />
+  <main>
+    <Hero />
+    <History />
+    <Services />
+    <Repertoire />
+    <Gallery />
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>

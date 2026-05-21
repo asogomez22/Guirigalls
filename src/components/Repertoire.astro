@@ -1,0 +1,29 @@
+---
+import { repertoireItems } from '../data/site';
+---
+
+<section id="repertori" class="section-padding bg-black text-white">
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+    <div class="grid items-center gap-6 sm:gap-8 md:grid-cols-2">
+      <div class="reveal">
+        <span class="badge">Repertori</span>
+        <h2 class="mb-4 text-4xl font-extrabold leading-tight tracking-tight text-white md:text-5xl">Més de 20 temes per no parar de ballar</h2>
+        <p class="mb-4 text-lg text-gray-300">No toquem només lo de sempre. Anem actualitzant el nostre repertori perquè la festa no decaigui mai. De clàssics de xaranga a temes comercials.</p>
+        <p class="mb-4 text-lg text-gray-300">Fem popurris variats perquè tothom, des dels més grans fins als més petits, pugui cantar i ballar amb nosaltres.</p>
+        <a href="#contacte" class="btn btn-primary mt-8">Pregunta'ns què toquem</a>
+      </div>
+
+      <div class="reveal delay-200 grid gap-4">
+        {repertoireItems.map((item, index) => (
+          <article class="flex items-center rounded-lg border border-white/10 bg-white/5 p-4 transition-all duration-150 hover:translate-x-1 hover:border-primary hover:bg-primary/15">
+            <span class="mr-4 font-mono text-xl font-black text-primary opacity-50">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="mb-0 text-lg font-extrabold leading-tight tracking-tight text-white">{item.title}</h3>
+              <p class="mb-0 text-sm uppercase tracking-wider text-gray-400">{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,130 @@
+---
+import foto1 from '../img/1.png';
+import foto2 from '../img/2.png';
+import foto3 from '../img/3.png';
+import foto4 from '../img/4.png';
+
+const galleryItems = [
+  {
+    thumb: foto1.src,
+    large: foto1.src,
+    alt: 'Actuació de Guirigalls en directe',
+  },
+  {
+    thumb: foto2.src,
+    large: foto2.src,
+    alt: 'Guirigalls tocant pels carrers',
+  },
+  {
+    thumb: foto3.src,
+    large: foto3.src,
+    alt: 'Banda Guirigalls durant un bolo',
+  },
+  {
+    thumb: foto4.src,
+    large: foto4.src,
+    alt: 'Ambient festiu amb Guirigalls',
+  },
+];
+
+const galleryLayout = [
+  'md:col-span-2 md:row-span-2',
+  '',
+  '',
+  'md:col-span-2',
+];
+---
+
+<section id="galeria" class="section-padding overflow-hidden bg-white">
+  <div class="reveal mx-auto mb-12 flex w-full max-w-7xl flex-col items-center px-4 text-center sm:px-6">
+    <span class="badge badge-light mb-4">
+      Galeria
+    </span>
+
+    <h2 class="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-black md:text-5xl">
+      Una imatge val més que mil paraules
+    </h2>
+
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-gray-600">
+      I si véns a veure'ns en directe, encara millor. Aquí tens un recull d'alguns dels nostres bolos.
+    </p>
+  </div>
+
+  <div class="mx-auto grid w-full max-w-7xl auto-rows-[230px] grid-cols-1 gap-4 px-4 sm:grid-cols-2 sm:px-6 md:auto-rows-[250px] lg:grid-cols-4">
+    {galleryItems.map((item, index) => (
+      <button
+        type="button"
+        class:list={[
+          'reveal group relative isolate cursor-pointer overflow-hidden rounded-2xl bg-gray-200 text-left shadow-lg shadow-black/5 outline-none transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/20 focus-visible:ring-4 focus-visible:ring-primary/40',
+          galleryLayout[index % galleryLayout.length],
+          index === 1 && 'delay-100',
+          index === 2 && 'delay-200',
+          index === 3 && 'delay-300',
+        ]}
+        data-lightbox-src={item.large}
+        aria-label={`Obrir imatge: ${item.alt}`}
+      >
+        <img
+          src={item.thumb}
+          alt={item.alt}
+          loading="lazy"
+          class="h-full w-full object-cover transition duration-700 group-hover:scale-110 group-hover:brightness-75"
+        />
+
+        <span class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-100"></span>
+
+        <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
+          <span class="translate-y-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+            <span class="block text-sm font-bold uppercase tracking-wider text-primary">
+              Guirigalls
+            </span>
+
+            <span class="mt-1 block text-lg font-extrabold leading-tight text-white">
+              {item.alt}
+            </span>
+          </span>
+
+          <span class="flex h-11 w-11 shrink-0 translate-y-4 items-center justify-center rounded-full bg-primary text-black opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M15 3l6 6-6 6M21 9H3"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              />
+            </svg>
+          </span>
+        </span>
+      </button>
+    ))}
+  </div>
+</section>
+
+<div
+  class="lightbox invisible fixed inset-0 z-[500] flex items-center justify-center bg-black/95 px-4 opacity-0 backdrop-blur-sm transition-all duration-300"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Galeria ampliada"
+  tabindex="-1"
+  data-lightbox
+>
+  <button
+    type="button"
+    class="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-3xl leading-none text-white transition hover:bg-primary hover:text-black focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
+    aria-label="Tancar galeria"
+    data-lightbox-close
+  >
+    &times;
+  </button>
+
+  <div class="relative flex max-h-[88vh] w-full max-w-6xl items-center justify-center">
+    <img
+      src=""
+      alt="Ampliació Galeria"
+      class="max-h-[88vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl shadow-black"
+      data-lightbox-img
+    />
+  </div>
+</div>
